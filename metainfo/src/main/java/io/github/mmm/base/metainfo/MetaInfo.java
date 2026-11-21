@@ -15,7 +15,7 @@ import io.github.mmm.base.variable.VariableDefinition;
 
 /// Interface for meta-information similar to [java.util.Properties] but more sophisticated.
 ///
-/// The [MetaInfo] API provides various methods to read your configuration properties easily and comfortable. Here is an example:
+/// The [MetaInfo] API provides various methods to read your [#config() configuration properties] easily and comfortable. Here is an example:
 /// ```java
 /// MetaInfo config = MetaInfo.config();
 /// MetaInfo eventBus = config.with("event.bus.");
@@ -36,8 +36,8 @@ import io.github.mmm.base.variable.VariableDefinition;
 /// String password = eventBus.getRequired(KEY_PASSWORD); // throws exception if undefined since default was declared as `null`.
 /// ```
 ///
-/// Implements [Iterable] allowing to [iterate][#iterator()] the available meta-information keys. Use [#empty()] to get the empty instance and then call any
-/// `with` method to extended with real data. Example to show usage:
+/// MetaInfo implements [Iterable] allowing to [iterate][#iterator()] the available meta-information keys. Use [#empty()] to get the empty instance and then call
+/// any `with` method to extended with real data. Example to show usage:
 ///
 /// ```java
 /// `@`[io.github.mmm.base.metainfo.impl.MetaInfoValues]({"key1=value1", "key2=value2"})
@@ -453,7 +453,7 @@ public interface MetaInfo extends Iterable<String> {
 
   /// This method provides a full-fledged application configuration allowing to configure your application on the following levels:
   /// 1. `application.properties` found in the current working directory or on your Java class-/module-path.
-  /// 2. [System environment variables][System#getenv()]
+  /// 2. [System environment variables][System#getenv()] (here for variable key all dots will be replaced with underscore and also UPPER_CASE key is tried)
   /// 3. `app-config/application.properties` found in the current working directory or on your Java class-/module-path.
   /// 4. [System properties][System#getProperties()]
   ///

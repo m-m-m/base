@@ -1,6 +1,7 @@
 package io.github.mmm.base.metadata;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 
@@ -205,6 +206,20 @@ class MetaInfoTest extends Assertions {
     MetaInfo systemEnv = appConfig.getParent();
     assertThat(systemEnv.get("app")).isEqualTo("app-name");
     assertThat(systemEnv.get(MetaInfo.KEY_SOURCE)).isEqualTo(MetaInfo.VALUE_SOURCE_SYSTEM_ENVIRONMENT);
+    // hopefully one of the following variables
+    boolean success = verify_dot_and_case_conversion(systemEnv, "PROCESSOR_ARCHITECTURE");
+    success |= verify_dot_and_case_conversion(systemEnv, "JAVA_HOME");
+    if (!success) {
+      for (String key : systemEnv) {
+        if (key.indexOf('_') > 0) {
+          success = verify_dot_and_case_conversion(systemEnv, key);
+          break;
+        }
+      }
+      if (!success) {
+        System.err.println("No environment variable found with underscore.");
+      }
+    }
 
     // systemEnvironment MetaInfo inherits from root application.properties
     MetaInfo config = systemEnv.getParent();
@@ -215,6 +230,18 @@ class MetaInfoTest extends Assertions {
     assertThat(foo.get("bar")).isEqualTo("foo.bar");
     foo = MetaInfo.empty().with(foo.asProperties());
     assertThat(foo.get("bar")).isEqualTo("foo.bar");
+  }
+
+  private boolean verify_dot_and_case_conversion(MetaInfo systemEnv, String key) {
+
+    String value = systemEnv.get(false, key);
+    if (value == null) {
+      return false;
+    }
+    String keyDot = key.replace('_', '.');
+    assertThat(systemEnv.get(keyDot)).isSameAs(value);
+    assertThat(systemEnv.get(keyDot.toLowerCase(Locale.ROOT))).isSameAs(value);
+    return true;
   }
 
 }
