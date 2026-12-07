@@ -42,7 +42,7 @@ import io.github.mmm.base.variable.VariableDefinition;
 /// ```java
 /// `@`[io.github.mmm.base.metainfo.impl.MetaInfoValues]({"key1=value1", "key2=value2"})
 /// public class AnnotatedClass {
-///   public static void main(String[] args) {
+///   public static void main(String\[\] args) {
 ///     [MetaInfo] metaInfo = [MetaInfo].[#empty()].[with][#with(AnnotatedElement)](AnnotatedClass.class);
 ///     metaInfo = metaInfo.[with][#with(Map)](Map.of("key2", "two", "key3", "value3"));
 ///     for (String key : metaInfo) {
@@ -70,10 +70,10 @@ public interface MetaInfo extends Iterable<String> {
   /// [VariableDefinition] for the source a [MetaInfo] was loaded from in [#config()].
   public static final VariableDefinition<String> KEY_SOURCE = VariableDefinition.ofString("@source", "undefined");
 
-  /// [Value][@link #get(VariableDefinition)] for [#KEY_SOURCE] for [System#getProperties() system properties].
+  /// [Value][#get(VariableDefinition)] for [#KEY_SOURCE] for [system properties][System#getProperties()].
   public static final String VALUE_SOURCE_SYSTEM_PROPERTIES = "SystemProperties";
 
-  /// [Value][@link #get(VariableDefinition)] for [#KEY_SOURCE] for [System#getenv() system environment].
+  /// [Value][#get(VariableDefinition)] for [#KEY_SOURCE] for [system environment][System#getenv()].
   public static final String VALUE_SOURCE_SYSTEM_ENVIRONMENT = "SystemEnvironment";
 
   /// @param key the key of the requested meta-information.
@@ -453,7 +453,8 @@ public interface MetaInfo extends Iterable<String> {
 
   /// This method provides a full-fledged application configuration allowing to configure your application on the following levels:
   /// 1. `application.properties` found in the current working directory or on your Java class-/module-path.
-  /// 2. [System environment variables][System#getenv()] (here for variable key all dots will be replaced with underscore and also UPPER_CASE key is tried)
+  /// 2. [System environment variables][System#getenv()] (here for variable key all dots and dashes will be replaced with underscore and also UPPER_CASE key is
+  ///    tried so for "my-app.version" we first search for "my_app_version" and next for "MY_APP_VERSION".)
   /// 3. `app-config/application.properties` found in the current working directory or on your Java class-/module-path.
   /// 4. [System properties][System#getProperties()]
   ///

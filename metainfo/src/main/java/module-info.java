@@ -3,9 +3,9 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 
-/**
- * Types for meta-information.
- */
+/// Types for meta-information.
+/// 
+/// @since 1.0.0
 module io.github.mmm.base.metainfo {
 
   exports io.github.mmm.base.metainfo;

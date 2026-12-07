@@ -7,10 +7,8 @@ import java.math.BigInteger;
 
 import io.github.mmm.base.lang.ValueType;
 
-/// A [NumberType] represents a specific [Number] [Class]. It allows to check attributes like
-/// [#isDecimal()] or [#getExactness()].
-/// Further it acts as factory to create according numbers [from string][#parse(String)] or [from number][#valueOf(Number)].
-/// This is a class and NOT an [Enum] to be extensible.
+/// A [NumberType] represents a specific [Number] [Class]. It allows to check attributes like [#isDecimal()] or [#getExactness()]. Further it acts as factory to
+/// create according numbers [from string][#parse(String)] or [from number][#valueOf(Number)]. This is a class and NOT an [Enum] to be extensible.
 ///
 /// @param <N> type of the [represented number-class][#getType()].
 ///
@@ -18,8 +16,7 @@ import io.github.mmm.base.lang.ValueType;
 public abstract class NumberType<N extends Number> extends ValueType<N> {
 
   /// The [NumberType] for [Byte].
-  public static final NumberType<Byte> BYTE = new NumberType<>(Byte.class, byte.class, 1, Byte.valueOf(Byte.MIN_VALUE),
-      Byte.valueOf(Byte.MAX_VALUE)) {
+  public static final NumberType<Byte> BYTE = new NumberType<>(Byte.class, byte.class, 1, Byte.valueOf(Byte.MIN_VALUE), Byte.valueOf(Byte.MAX_VALUE)) {
 
     @Override
     protected Byte convert(Number number, boolean exact) {
@@ -42,8 +39,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   };
 
   /// The [NumberType] for [Short].
-  public static final NumberType<Short> SHORT = new NumberType<>(Short.class, short.class, 2,
-      Short.valueOf(Short.MIN_VALUE), Short.valueOf(Short.MAX_VALUE)) {
+  public static final NumberType<Short> SHORT = new NumberType<>(Short.class, short.class, 2, Short.valueOf(Short.MIN_VALUE), Short.valueOf(Short.MAX_VALUE)) {
 
     @Override
     protected Short convert(Number number, boolean exact) {
@@ -66,8 +62,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   };
 
   /// The [NumberType] for [Integer].
-  public static final NumberType<Integer> INTEGER = new NumberType<>(Integer.class, int.class, 3,
-      Integer.valueOf(Integer.MIN_VALUE), Integer.valueOf(Integer.MAX_VALUE)) {
+  public static final NumberType<Integer> INTEGER = new NumberType<>(Integer.class, int.class, 3, Integer.valueOf(Integer.MIN_VALUE),
+      Integer.valueOf(Integer.MAX_VALUE)) {
 
     @Override
     protected Integer convert(Number number, boolean exact) {
@@ -90,8 +86,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   };
 
   /// The [NumberType] for [Long].
-  public static final NumberType<Long> LONG = new NumberType<>(Long.class, long.class, 4, Long.valueOf(Long.MIN_VALUE),
-      Long.valueOf(Long.MAX_VALUE)) {
+  public static final NumberType<Long> LONG = new NumberType<>(Long.class, long.class, 4, Long.valueOf(Long.MIN_VALUE), Long.valueOf(Long.MAX_VALUE)) {
 
     @Override
     protected Long convert(Number number, boolean exact) {
@@ -122,9 +117,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   };
 
   /// The [NumberType] for [Float].
-  public static final NumberType<Float> FLOAT = new NumberType<>(Float.class, float.class, 5,
-      Float.valueOf(-Float.MAX_VALUE), Float.valueOf(Float.MAX_VALUE), Float.valueOf(Float.NaN),
-      Float.valueOf(Float.POSITIVE_INFINITY), Float.valueOf(Float.NEGATIVE_INFINITY)) {
+  public static final NumberType<Float> FLOAT = new NumberType<>(Float.class, float.class, 5, Float.valueOf(-Float.MAX_VALUE), Float.valueOf(Float.MAX_VALUE),
+      Float.valueOf(Float.NaN), Float.valueOf(Float.POSITIVE_INFINITY), Float.valueOf(Float.NEGATIVE_INFINITY)) {
 
     @Override
     protected Float convert(Number number, boolean exact) {
@@ -166,9 +160,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   };
 
   /// The [NumberType] for [Double].
-  public static final NumberType<Double> DOUBLE = new NumberType<>(Double.class, double.class, 6,
-      Double.valueOf(-Double.MAX_VALUE), Double.valueOf(Double.MAX_VALUE), Double.valueOf(Double.NaN),
-      Double.valueOf(Double.POSITIVE_INFINITY), Double.valueOf(Double.NEGATIVE_INFINITY)) {
+  public static final NumberType<Double> DOUBLE = new NumberType<>(Double.class, double.class, 6, Double.valueOf(-Double.MAX_VALUE),
+      Double.valueOf(Double.MAX_VALUE), Double.valueOf(Double.NaN), Double.valueOf(Double.POSITIVE_INFINITY), Double.valueOf(Double.NEGATIVE_INFINITY)) {
 
     @Override
     protected Double convert(Number number, boolean exact) {
@@ -328,8 +321,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
     }
   };
 
-  private static final NumberType<?>[] TYPES = { null, BYTE, SHORT, INTEGER, LONG, FLOAT, DOUBLE, BIG_INTEGER,
-  BIG_DECIMAL };
+  private static final NumberType<?>[] TYPES = { null, BYTE, SHORT, INTEGER, LONG, FLOAT, DOUBLE, BIG_INTEGER, BIG_DECIMAL };
 
   final int exactness;
 
@@ -369,8 +361,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   /// @param nan the [not-a-number value][#getNaN()].
   /// @param positiveInfinity the [positive infinity value][#getPositiveInfinity()].
   /// @param negativeInfinity the [negative infinity value][#getNegativeInfinity()].
-  protected NumberType(Class<N> type, Class<N> primitiveType, int exactness, N min, N max, N nan, N positiveInfinity,
-      N negativeInfinity) {
+  protected NumberType(Class<N> type, Class<N> primitiveType, int exactness, N min, N max, N nan, N positiveInfinity, N negativeInfinity) {
 
     super(type, primitiveType);
     this.exactness = exactness;
@@ -384,14 +375,12 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   }
 
   /// @param number is the number to convert.
-  /// @param exact `true` if `null` shall be returned in case the conversion looses precision, `false`
-  ///        otherwise (to always return the converted value).
+  /// @param exact `true` if `null` shall be returned in case the conversion looses precision, `false` otherwise (to always return the converted value).
   /// @return the converted number.
   protected abstract N convert(Number number, boolean exact);
 
-  /// This method determines if the represented [Number][#getType()] is a decimal value.
-  /// E.g. [Double], [Float], or [java.math.BigDecimal] represent decimal values while [Integer]
-  /// or [Long] are NOT decimal.
+  /// This method determines if the represented [Number][#getType()] is a decimal value. E.g. [Double], [Float], or [java.math.BigDecimal] represent decimal
+  /// values while [Integer] or [Long] are NOT decimal.
   ///
   /// @return `true` if the [number type][#getType()] represents a decimal value.
   public final boolean isDecimal() {
@@ -406,9 +395,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
     return false;
   }
 
-  /// This method determines if the represented [Number][#getType()] is an imprecise decimal value.
-  /// E.g. [Double], [Float], or [java.math.BigDecimal] represent decimal values while [Integer]
-  /// or [Long] are NOT decimal.
+  /// This method determines if the represented [Number][#getType()] is an imprecise decimal value. [Double] and [Float] are considered as imprecise decimal
+  /// value while [BigDecimal] is a precise decimal.
   ///
   /// @return `true` if the [number type][#getType()] represents a decimal value.
   public final boolean isImpreciseDecimal() {
@@ -421,35 +409,29 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
     return false;
   }
 
-  /// This method gets the and the given `otherType`.
-  /// **ATTENTION:**
-  /// Some types such as [Double] and [java.math.BigInteger] are NOT really comparable so the exactness
-  /// difference might only make sense if the compared [types][NumberType] are both [decimal][#isDecimal()] or
-  /// both [non-decimal][#isDecimal()] (mathematical integers). However the order of typical types is:
+  /// This method gets the and the given `otherType`. **ATTENTION:** Some types such as [Double] and [java.math.BigInteger] are NOT really comparable so the
+  /// exactness difference might only make sense if the compared [types][NumberType] are both [decimal][#isDecimal()] or both
+  /// [non-decimal][#isDecimal()] (mathematical integers). However the order of typical types is:
   ///
-  /// @return the exactness of this [NumberType], which is 1 for [Byte], 2 for [Short], 3 for
-  ///         [Integer], 4 for [Long], 5 for [Float], 6 for [Double], 7 for [BigInteger],
-  ///         and 8 for [BigDecimal].
+  /// @return the exactness of this [NumberType], which is 1 for [Byte], 2 for [Short], 3 for [Integer], 4 for [Long], 5 for [Float], 6 for [Double], 7 for
+  ///         [BigInteger], and 8 for [BigDecimal].
   public int getExactness() {
 
     return this.exactness;
   }
 
   /// @param number is the [Number] to convert.
-  /// @return the given [Number] converted to this [type][#getType()]. This will be the same instance as
-  ///         `number` if the type already matches. Otherwise conversion may loose precision. See
-  ///         [exactness][#getExactness()] to predict.
+  /// @return the given [Number] converted to this [type][#getType()]. This will be the same instance as `number` if the type already matches. Otherwise
+  ///         conversion may loose precision. See [exactness][#getExactness()] to predict.
   public N valueOf(Number number) {
 
     return valueOf(number, false);
   }
 
   /// @param number is the [Number] to convert.
-  /// @param exact `true` if `null` shall be returned in case the conversion looses precision, `false`
-  ///        otherwise (to always return the converted value).
-  /// @return the given [Number] converted to this [type][#getType()]. This will be the same instance as
-  ///         `number` if the type already matches. Otherwise conversion may loose precision. See
-  ///         [exactness][#getExactness()] to predict.
+  /// @param exact `true` if `null` shall be returned in case the conversion looses precision, `false` otherwise (to always return the converted value).
+  /// @return the given [Number] converted to this [type][#getType()]. This will be the same instance as `number` if the type already matches. Otherwise
+  ///         conversion may loose precision. See [exactness][#getExactness()] to predict.
   @SuppressWarnings("unchecked")
   public N valueOf(Number number, boolean exact) {
 
@@ -475,15 +457,15 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   /// @param radix the radix. Typically `10` for decimal format, may be `16` for hex, etc.
   /// @return the parsed number of the according [type][#getType()].
   /// @throws NumberFormatException if the given [String] has an invalid format for this [type][#getType()].
-  /// @throws IllegalArgumentException if the given `radix` is not supported. The radix `10` is always
-  ///         supported, and `16` is supported for types other than [#BIG_DECIMAL].
+  /// @throws IllegalArgumentException if the given `radix` is not supported. The radix `10` is always supported, and `16` is supported for types other than
+  ///         [#BIG_DECIMAL].
   public abstract N parse(String number, int radix) throws NumberFormatException;
 
   /// @param number the [Number] to format a [String].
   /// @param radix the radix. Typically `10` for decimal format, may be `16` for hex, etc.
   /// @return the given [Number] as [String].
-  /// @throws IllegalArgumentException if the given `radix` is not supported. The radix `10` is always
-  ///         supported, and `16` is supported for types other than [#BIG_DECIMAL].
+  /// @throws IllegalArgumentException if the given `radix` is not supported. The radix `10` is always supported, and `16` is supported for types other than
+  ///         [#BIG_DECIMAL].
   /// @see Long#toString(long, int)
   /// @see Integer#toString(int, int)
   /// @see Double#toHexString(double)
@@ -497,20 +479,16 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
     return Integer.toString(number.intValue(), radix);
   }
 
-  /// **ATTENTION**:
-  /// We define the minimum value as the smallest actual number that can be represented by this [NumberType].
-  /// However, this will never be [Double#MIN_VALUE] or [Float#MIN_VALUE] as those are the smallest
-  /// **positive** nonzero values.
+  /// **ATTENTION**: We define the minimum value as the smallest actual number that can be represented by this [NumberType]. However, this will never be
+  /// [Double#MIN_VALUE] or [Float#MIN_VALUE] as those are the smallest **positive** nonzero values.
   ///
-  /// @return the minimum allowed value. Will return `null` in case of an unbounded type such as
-  ///         [java.math.BigInteger].
+  /// @return the minimum allowed value. Will return `null` in case of an unbounded type such as [java.math.BigInteger].
   public N getMin() {
 
     return this.min;
   }
 
-  /// @return the maximum allowed value. Will return `null` in case of an unbounded type such as
-  ///         [java.math.BigInteger].
+  /// @return the maximum allowed value. Will return `null` in case of an unbounded type such as [java.math.BigInteger].
   public N getMax() {
 
     return this.max;
@@ -550,8 +528,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
 
   /// @param summand1 the first summand.
   /// @param summand2 the second summand.
-  /// @return the sum of all given summands. If both arguments are `null` the result will be `null`.
-  ///         Otherwise `null` behaves like the neutral element.
+  /// @return the sum of all given summands. If both arguments are `null` the result will be `null`. Otherwise `null` behaves like the neutral element.
   public N add(Number summand1, Number summand2) {
 
     if (summand1 == null) {
@@ -569,8 +546,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
 
   /// @param minuend the value to be subtracted.
   /// @param subtrahend the value to subtract.
-  /// @return the difference of the `minuend` and the `subtrahend`. If both arguments are `null` the
-  ///         result will be `null`. Otherwise `null` behaves like the neutral element.
+  /// @return the difference of the `minuend` and the `subtrahend`. If both arguments are `null` the result will be `null`. Otherwise `null` behaves like the
+  ///         neutral element.
   public N subtract(Number minuend, Number subtrahend) {
 
     if (subtrahend == null) {
@@ -588,8 +565,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
 
   /// @param multiplier the first factor.
   /// @param multiplicand the second factor.
-  /// @return the product of the given factors. If both arguments are `null` the result will be `null`.
-  ///         Otherwise `null` behaves like the neutral element.
+  /// @return the product of the given factors. If both arguments are `null` the result will be `null`. Otherwise `null` behaves like the neutral element.
   public N multiply(Number multiplier, Number multiplicand) {
 
     if (multiplier == null) {
@@ -607,8 +583,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
 
   /// @param dividend the value to be divided.
   /// @param divisor the value to divide by.
-  /// @return the quotient of the given values. If both arguments are `null` the result will be `null`.
-  ///         Otherwise `null` behaves like the neutral element.
+  /// @return the quotient of the given values. If both arguments are `null` the result will be `null`. Otherwise `null` behaves like the neutral element.
   public N divide(Number dividend, Number divisor) {
 
     if (divisor == null) {
@@ -624,8 +599,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
     return valueOf(Double.valueOf(dividend.doubleValue() / divisor.doubleValue()));
   }
 
-  /// Wraps a value within a range from `min` to `max` using a simplified approach. The following table give
-  /// you an easy overview of what this method does by examples:
+  /// Wraps a value within a range from `min` to `max` using a simplified approach. The following table give you an easy overview of what this method does by
+  /// examples:
   /// <table border="1">
   /// <tr>
   /// <th>value</th>
@@ -746,9 +721,8 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   /// @param value the value to wrap.
   /// @param minimum the minimum allowed value or `null` for no lower bound.
   /// @param maximum the maximum allowed value or `null` for no upper bound.
-  /// @return the given `value` if within the given bounds. Otherwise a wrapped value within the given bounds. If
-  ///         the value lies further out of the bounds than the entire range, it will be set to `min` or
-  ///         `max` accordingly.
+  /// @return the given `value` if within the given bounds. Otherwise a wrapped value within the given bounds. If the value lies further out of the bounds than
+  ///         the entire range, it will be set to `min` or `max` accordingly.
   public N wrap(N value, Number minimum, Number maximum) {
 
     if (value == null) {
@@ -871,8 +845,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
       return (BigDecimal) number;
     } else if (number instanceof BigInteger) {
       return new BigDecimal((BigInteger) number);
-    } else if ((number instanceof Long) || (number instanceof Integer) || (number instanceof Short)
-        || (number instanceof Byte)) {
+    } else if ((number instanceof Long) || (number instanceof Integer) || (number instanceof Short) || (number instanceof Byte)) {
       return BigDecimal.valueOf(number.longValue());
     } else {
       return BigDecimal.valueOf(number.doubleValue());
@@ -907,8 +880,7 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   }
 
   /// @param exactness the [exactness][#getExactness()].
-  /// @return the [NumberType] with the given [exactness][#getExactness()] or `null` if no such
-  ///         [NumberType] exists.
+  /// @return the [NumberType] with the given [exactness][#getExactness()] or `null` if no such [NumberType] exists.
   public static NumberType<?> ofExactness(int exactness) {
 
     if ((exactness >= 0) && (exactness < TYPES.length)) {
@@ -918,20 +890,17 @@ public abstract class NumberType<N extends Number> extends ValueType<N> {
   }
 
   /// @param value the [Number] to simplify.
-  /// @return the simplest [Number] with the exact same value. E.g. [BigDecimal#ONE] will be simplified to
-  ///         [Byte] with value `1`.
+  /// @return the simplest [Number] with the exact same value. E.g. [BigDecimal#ONE] will be simplified to [Byte] with value `1`.
   public static Number simplify(Number value) {
 
     return simplify(value, BYTE);
   }
 
   /// @param value the [Number] to simplify.
-  /// @param min the minimum [NumberType] to simplify to. In case the given [Number] is simpler than the
-  ///        given [NumberType] it will be [converted][NumberType#valueOf(Number)] and is actually
-  ///        unsimplified. E.g. use [#INTEGER] to ensure int exactness and avoid getting a [Byte] or
+  /// @param min the minimum [NumberType] to simplify to. In case the given [Number] is simpler than the given [NumberType] it will be
+  ///        [converted][NumberType#valueOf(Number)] and is actually unsimplified. E.g. use [#INTEGER] to ensure int exactness and avoid getting a [Byte] or
   ///        [Short] value as result.
-  /// @return the simplest [Number] with the exact same value but with at least the
-  ///         [exactness][NumberType#getExactness()] of the given minimum [NumberType].
+  /// @return the simplest [Number] with the exact same value but with at least the [exactness][NumberType#getExactness()] of the given minimum [NumberType].
   public static Number simplify(Number value, NumberType<?> min) {
 
     if (value == null) {

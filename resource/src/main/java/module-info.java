@@ -3,12 +3,11 @@
  * http://www.apache.org/licenses/LICENSE-2.0
  */
 
-/**
- * Provides fundamental APIs and helpers to find and load resources or classes dynamically.
- *
- * @uses io.github.mmm.base.resource.ResourceScannerService
- * @provides io.github.mmm.base.resource.ResourceScannerService
- */
+/// Provides fundamental APIs and helpers to find and load resources or classes dynamically.
+///
+/// @uses io.github.mmm.base.resource.ResourceScannerService
+/// @provides io.github.mmm.base.resource.ResourceScannerService
+/// @since 1.0.0
 module io.github.mmm.base.resource {
 
   requires transitive io.github.mmm.base;

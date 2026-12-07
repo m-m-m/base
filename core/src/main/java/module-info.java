@@ -9,6 +9,7 @@
 /// @provides io.github.mmm.base.exception.GlobalExceptionHandler
 /// @uses io.github.mmm.base.exception.GlobalExceptionHandler
 /// @uses io.github.mmm.base.temporal.TemporalConverter
+/// @since 1.0.0
 module io.github.mmm.base {
 
   requires static org.slf4j;
@@ -20,12 +21,13 @@ module io.github.mmm.base {
 
   uses io.github.mmm.base.exception.GlobalExceptionHandler;
 
-  provides io.github.mmm.base.exception.GlobalExceptionHandler
-      with io.github.mmm.base.exception.GlobalExceptionHandlerSysout;
+  provides io.github.mmm.base.exception.GlobalExceptionHandler with io.github.mmm.base.exception.GlobalExceptionHandlerSysout;
 
   exports io.github.mmm.base.collection;
 
   exports io.github.mmm.base.compare;
+
+  exports io.github.mmm.base.context;
 
   exports io.github.mmm.base.exception;
 
@@ -42,6 +44,8 @@ module io.github.mmm.base {
   exports io.github.mmm.base.number;
 
   exports io.github.mmm.base.properties;
+
+  exports io.github.mmm.base.qname;
 
   exports io.github.mmm.base.range;
 

@@ -50,10 +50,24 @@ public class TextFormatMessage implements TextPosition {
     return this.type;
   }
 
-  /// @return the message text.
+  /// @return the message text.  **ATTENTION:** Be careful not to include sensitive data here that may be logged or included into exceptions.
   public String getText() {
 
     return this.text;
+  }
+
+  /// @param sb the [StringBuilder] where to append this entire message to.
+  public void appendMessage(StringBuilder sb) {
+
+    if (!sb.isEmpty()) {
+      sb.append('\n');
+    }
+    sb.append('[');
+    sb.append(this.type);
+    sb.append(']');
+    appendPosition(sb);
+    sb.append(": ");
+    sb.append(this.text);
   }
 
   @Override

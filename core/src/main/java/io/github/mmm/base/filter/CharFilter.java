@@ -2,9 +2,8 @@
  * http://www.apache.org/licenses/LICENSE-2.0 */
 package io.github.mmm.base.filter;
 
-/// Interface for a filter of characters that decides if a given character is [accepted][#accept(int)].
-/// Unlike [java.util.function.Predicate] it avoids boxing and unboxing between `char` and [Character]
-/// for performance reasons. It is especially used by {code io.github.mmm.scanner.CharSequenceScanner}.
+/// Interface for a filter of characters that decides if a given character is [accepted][#accept(int)]. Unlike [java.util.function.Predicate] it avoids boxing
+/// and unboxing between `char` and [Character] for performance reasons. It is especially used by {code io.github.mmm.scanner.CharSequenceScanner}.
 ///
 /// @see #accept(int)
 /// @since 1.0.0
@@ -23,22 +22,31 @@ public interface CharFilter {
   /// A filter that only [accepts][#accept(int)] the Latin digits '0'-'9'.
   CharFilter LATIN_DIGIT = new RangeCharFilter('0', '9');
 
+  /// A filter that only [accepts][#accept(int)] the Latin digits '0'-'9' or lower case ASCII letters 'a'-'z'.
+  CharFilter LATIN_LOWER_CASE_LETTER_OR_DIGIT = LATIN_LOWER_CASE_LETTER.compose(LATIN_DIGIT);
+
   /// A filter that only [accepts][#accept(int)] the Latin digits '0'-'9' or ASCII letters 'a'-'z' and 'A'-'Z'.
   CharFilter LATIN_LETTER_OR_DIGIT = LATIN_LETTER.compose(LATIN_DIGIT);
 
-  /// A filter that only [accepts][#accept(int)] characters valid for a technical identifier (e.g. literal oder
-  /// variable-name). This means accepted characters are Latin digits, ASCII letters. '.', '_' or '-'.
+  /// A filter that only [accepts][#accept(int)] characters valid for a technical identifier (e.g. literal oder variable-name). This means accepted characters
+  /// are Latin digits, ASCII letters. '.', '_' or '-'.
   CharFilter IDENTIFIER = LATIN_LETTER_OR_DIGIT.compose(new ListCharFilter("._-"));
 
-  /// A filter that only [accepts][#accept(int)] characters valid for a technical segment (e.g. convenient name of
-  /// variable, method, field, class, etc.). This means accepted characters are Latin digits, ASCII letters, '_' or '$'.
+  /// A filter that only [accepts][#accept(int)] characters valid for a technical segment (e.g. convenient name of variable, method, field, class, etc.). This
+  /// means accepted characters are Latin digits, ASCII letters, '_' or '$'.
   CharFilter SEGMENT = LATIN_LETTER_OR_DIGIT.compose(new ListCharFilter("_$"));
+
+  /// A filter that [accepts][#accept(int)] only the space character (`' '`).
+  CharFilter SPACE = of(c -> c == ' ', "space");
 
   /// A filter that [accepts][#accept(int)] only [whitespaces][Character#isWhitespace(char)].
   CharFilter WHITESPACE = of(c -> Character.isWhitespace(c), "whitespace");
 
-  /// A filter that [accepts][#accept(int)] any charater.
-  CharFilter ANY = of(_ -> true, "**");
+  /// A filter that [accepts][#accept(int)] any character.
+  CharFilter ANY = of(_ -> true, "any");
+
+  /// A filter that [accepts][#accept(int)] no character.
+  CharFilter NONE = of(_ -> false, "none");
 
   /// A filter that only [accepts][#accept(int)] the file separator characters '/' and '\\'.
   CharFilter FILE_SEPARATOR = new ListCharFilter("/\\");
@@ -65,12 +73,11 @@ public interface CharFilter {
   /// @return `true` if the given `codePoint` is acceptable, `false` if it should be filtered.
   boolean accept(int codePoint);
 
-  /// Removes all characters that are not [accepted][#accept(int)] by this filter. Intended only for simple cases or
-  /// testing. For real parsing consider using `CharStreamScanner`.
+  /// Removes all characters that are not [accepted][#accept(int)] by this filter. Intended only for simple cases or testing. For real parsing consider using
+  /// `CharStreamScanner`.
   ///
   /// @param string the [String] to filter.
-  /// @return the given [String] with all characters removed that are not [accepted][#accept(int)] by this
-  ///         filter.
+  /// @return the given [String] with all characters removed that are not [accepted][#accept(int)] by this filter.
   default String filter(String string) {
 
     if ((string == null) || string.isEmpty()) {
@@ -94,15 +101,14 @@ public interface CharFilter {
   }
 
   /// @param filter the [CharFilter] to compose with.
-  /// @return a [ComposedCharFilter] that [accepts][#accept(int)] a character that is accepted by `this`
-  ///         OR the given [CharFilter].
+  /// @return a [ComposedCharFilter] that [accepts][#accept(int)] a character that is accepted by `this` OR the given [CharFilter].
   default CharFilter compose(CharFilter filter) {
 
     return new ComposedCharFilter(new CharFilter[] { this, filter });
   }
 
-  /// Appends the given character to the given [StringBuilder]. In addition to [StringBuilder#append(char)]
-  /// this method will escape some special characters to make them visible.
+  /// Appends the given character to the given [StringBuilder]. In addition to [StringBuilder#append(char)] this method will escape some special characters to
+  /// make them visible.
   ///
   /// @param codePoint the [code-point][String#codePointAt(int)] to [append][StringBuilder#appendCodePoint(int)].
   /// @param sb the [StringBuilder] where to append.

@@ -53,8 +53,8 @@ public final class MetaInfoMap extends MetaInfoCollection {
       if (KEY_SOURCE.getName().equals(key)) {
         return VALUE_SOURCE_SYSTEM_ENVIRONMENT;
       }
-      // environment properties cannot use dot but by convention use underscore as word separator
-      key = key.replace('.', '_');
+      // environment properties cannot use dot or dash but by convention use underscore as word separator
+      key = key.replace('.', '_').replace('-', '_');
     }
     String value = this.map.get(key);
     if ((value == null) && this.env && (key != null)) {
